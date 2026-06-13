@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "ollama": {
+      "command": "npx",
+      "args": ["-y", "mcp-server-ollama"],
+      "env": {
+        "OLLAMA_HOST": "${OLLAMA_HOST:-http://localhost:11434}"
+      }
+    },
+    "supabase": {
+      "command": "npx",
+      "args": ["-y", "@supabase/mcp-server-supabase", "--supabase-url", "${SUPABASE_URL}", "--supabase-key", "${SUPABASE_KEY}"]
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(node:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(curl:*)",
+      "Bash(git:*)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)"
+    ]
+  },
+  "env": {
+    "KIMI_BASE_URL": "https://api.moonshot.cn/v1",
+    "KIMI_MODEL": "kimi-k2.6"
+  }
+}
